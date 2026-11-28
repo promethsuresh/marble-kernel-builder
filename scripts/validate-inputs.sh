@@ -82,7 +82,7 @@ if [[ "${ENABLE_SUSFS}" == "true" ]]; then
       exit 1
       ;;
     kernelsu-next)
-      [[ -z "${MANAGER_REF}" || "${MANAGER_REF}" == "dev-susfs" ]] || { echo "::error::KernelSU-Next + SUSFS requires pershoot dev-susfs ref"; exit 1; }
+      [[ -z "${MANAGER_REF}" || "${MANAGER_REF}" == "dev-susfs" || "${MANAGER_REF}" == "3c8a7ead9084b91fdca1ec4b81252e2b20f732fa" ]] || { echo "::error::KernelSU-Next + SUSFS requires pershoot dev-susfs ref or the pinned known-good commit"; exit 1; }
       ;;
     sukisu-ultra)
       [[ -z "${MANAGER_REF}" || "${MANAGER_REF}" == "builtin" ]] || { echo "::error::SukiSU Ultra + SUSFS requires official ref builtin"; exit 1; }
