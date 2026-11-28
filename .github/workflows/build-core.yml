@@ -337,6 +337,18 @@ jobs:
       - name: Apply SUSFS
         run: bash scripts/apply-susfs.sh
 
+      - name: Fix SUSFS unused helper warnings
+        run: |
+          set -euo pipefail
+          FILE="kernel-source/fs/susfs.c"
+
+          sed -i \
+            -e 's/static struct cred \*susfs_switch_to_ksu_domain(void) {/static struct cred * __maybe_unused susfs_switch_to_ksu_domain(void) {/' \
+            -e 's/static void susfs_restore_creds(struct cred \*orig_cred) {/static void __maybe_unused susfs_restore_creds(struct cred *orig_cred) {/' \
+            "$FILE"
+
+          grep -n '__maybe_unused susfs_switch_to_ksu_domain\|__maybe_unused susfs_restore_creds' "$FILE"
+
       - name: Build kernel
         run: bash scripts/build-kernel.sh
 
