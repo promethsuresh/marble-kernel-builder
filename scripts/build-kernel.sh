@@ -106,9 +106,10 @@ if [[ "${MANAGER}" != "none" ]]; then
   scripts/config --file "${OUT_DIR}/.config" -e KSU
 fi
 if [[ "${ENABLE_SUSFS}" == "true" ]]; then
-  scripts/config --file "${OUT_DIR}/.config" -e KSU_SUSFS
- -d KSU_SUSFS_PRIORITY_UID_FILTER \
- -d KSU_SUSFS_SUS_PATH
+  # Work around missing SUSFS parser declarations.
+  scripts/config --file "${OUT_DIR}/.config" \
+    -d KSU_SUSFS_PRIORITY_UID_FILTER \
+    -d KSU_SUSFS_SUS_PATH
 fi
 # Apply selectable Clang LTO for all presets (including gki_fragments / Melt).
 # Default thin is free-runner safe with swap + thinlto job caps; full needs more RAM.
