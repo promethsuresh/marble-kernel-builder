@@ -82,6 +82,11 @@ on:
         description: "Override branch/tag/commit (empty = preset default)"
         required: false
         default: ""
+        
+      manager_ref:
+        description: "KernelSU-Next branch/tag/commit (empty = default)"
+        required: false
+        default: ""
       build_scope:
         description: Build target set
         type: choice
