@@ -189,7 +189,7 @@ jobs:
       kernel_source: ${{ matrix.kernel_source }}
       source_ref: ${{ inputs.source_ref }}
       manager: ${{ matrix.manager }}
-      manager_ref: ""
+      manager_ref: ${{ inputs.manager_ref }}
       enable_susfs: ${{ fromJSON(matrix.enable_susfs) }}
       susfs_version: ${{ inputs.susfs_version }}
       susfs_kernel_branch: gki-android12-5.10
